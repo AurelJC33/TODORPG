@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Royaume du Savoir - RPG Study Quest</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cinzel+Decorative:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <canvas id="particleCanvas"></canvas>
+    
+    <div class="container">
+        <header class="game-header">
+            <h1 class="game-title">
+                <i class="fas fa-crown"></i>
+                Royaume du Savoir
+                <i class="fas fa-crown"></i>
+            </h1>
+            <div class="subtitle">Votre Aventure d'Apprentissage</div>
+        </header>
+
+        <div class="player-stats">
+            <div class="stat-card level-card">
+                <div class="stat-icon">
+                    <i class="fas fa-star"></i>
+                </div>
+                <div class="stat-info">
+                    <div class="stat-label">Niveau</div>
+                    <div class="stat-value" id="playerLevel">1</div>
+                </div>
+            </div>
+
+            <div class="stat-card xp-card">
+                <div class="stat-icon">
+                    <i class="fas fa-bolt"></i>
+                </div>
+                <div class="stat-info">
+                    <div class="stat-label">Expérience</div>
+                    <div class="stat-value" id="playerXP">0</div>
+                    <div class="xp-progress">
+                        <div class="xp-bar" id="xpBar"></div>
+                        <div class="xp-text" id="xpText">0 / 50</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stat-card title-card">
+                <div class="stat-icon">
+                    <i class="fas fa-medal"></i>
+                </div>
+                <div class="stat-info">
+                    <div class="stat-label">Titre</div>
+                    <div class="stat-value" id="playerTitle">Novice Aventurier</div>
+                </div>
+            </div>
+
+            <div class="stat-card glory-card">
+                <div class="stat-icon">
+                    <i class="fas fa-trophy"></i>
+                </div>
+                <div class="stat-info">
+                    <div class="stat-label">Gloire</div>
+                    <div class="stat-value" id="playerGlory">0</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="quest-section">
+            <div class="section-header">
+                <h2><i class="fas fa-scroll"></i> Créer une Nouvelle Quête</h2>
+            </div>
+            
+            <form id="questForm" class="quest-form">
+                <div class="form-group">
+                    <label for="questName">
+                        <i class="fas fa-feather-alt"></i>
+                        Nom de la Quête
+                    </label>
+                    <input type="text" id="questName" placeholder="Exemple: Réviser les équations du second degré" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="questSubject">
+                        <i class="fas fa-book"></i>
+                        Matière
+                    </label>
+                    <select id="questSubject" required>
+                        <option value="">Choisir une matière</option>
+                        <option value="Français">Français</option>
+                        <option value="Anglais">Anglais</option>
+                        <option value="Espagnol">Espagnol</option>
+                        <option value="Mathématiques">Mathématiques</option>
+                        <option value="Physique">Physique</option>
+                        <option value="EPS">EPS</option>
+                        <option value="NSI">NSI</option>
+                        <option value="Enseignement Scientifique">Enseignement Scientifique</option>
+                        <option value="Histoire-Géographie">Histoire-Géographie</option>
+                        <option value="EMC">EMC</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="questDifficulty">
+                        <i class="fas fa-dragon"></i>
+                        Niveau de Difficulté
+                    </label>
+                    <select id="questDifficulty" required>
+                        <option value="">Choisir la difficulté</option>
+                        <option value="easy">Facile (0-33 XP)</option>
+                        <option value="medium">Moyen (33-66 XP)</option>
+                        <option value="hard">Difficile (66-100 XP)</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="create-quest-btn">
+                    <i class="fas fa-plus"></i>
+                    Créer la Quête
+                </button>
+            </form>
+        </div>
+
+        <div class="quests-list-section">
+            <div class="section-header">
+                <h2><i class="fas fa-list"></i> Quêtes Actives</h2>
+                <div class="quest-counter">
+                    <span id="questCount">0</span> quête(s)
+                </div>
+            </div>
+            
+            <div id="questsList" class="quests-container">
+                <div class="empty-state">
+                    <i class="fas fa-map"></i>
+                    <p>Aucune quête active</p>
+                    <p class="empty-subtitle">Créez votre première quête pour commencer votre aventure !</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="settings-section">
+            <div class="section-header">
+                <h2><i class="fas fa-cog"></i> Paramètres</h2>
+            </div>
+            
+            <div class="settings-grid">
+                <div class="setting-item">
+                    <label class="setting-label">
+                        <i class="fas fa-volume-up"></i>
+                        Sons activés
+                    </label>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="audioEnabled" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+
+                <div class="setting-item">
+                    <label class="setting-label">
+                        <i class="fas fa-sparkles"></i>
+                        Effets de particules
+                    </label>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="particlesEnabled" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+
+                <button id="resetProgress" class="reset-btn">
+                    <i class="fas fa-redo"></i>
+                    Réinitialiser la Progression
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Level Up Modal -->
+    <div id="levelUpModal" class="modal">
+        <div class="modal-content level-up-content">
+            <div class="level-up-animation">
+                <i class="fas fa-star level-up-star"></i>
+                <h2>NIVEAU SUPÉRIEUR !</h2>
+                <div class="level-display">
+                    Niveau <span id="newLevel"></span>
+                </div>
+                <div id="newTitleDisplay" class="new-title"></div>
+                <div id="gloryBonus" class="glory-bonus"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quest Complete Modal -->
+    <div id="questCompleteModal" class="modal">
+        <div class="modal-content quest-complete-content">
+            <div class="quest-complete-animation">
+                <i class="fas fa-check-circle quest-complete-icon"></i>
+                <h2>QUÊTE ACCOMPLIE !</h2>
+                <div class="xp-gained">
+                    +<span id="xpGained"></span> XP
+                </div>
+                <div class="quest-name-display" id="completedQuestName"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="particles.js"></script>
+    <script src="audio.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
